@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import { siteConfig } from "../data/site";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>Minimal bytes. Maximum clarity.</h1>
+    <p>
+      I am {siteConfig.author}. I build practical software, write concise notes,
+      and keep this site intentionally lightweight for fast global loading.
+    </p>
+    <div class="button-row">
+      <a class="button primary" href="/blog">Read the blog</a>
+      <a class="button" href={siteConfig.social.github}>GitHub</a>
+      <a class="button" href={siteConfig.social.linkedin}>LinkedIn</a>
+    </div>
+  </section>
+
+  <section class="post-grid" aria-label="Latest posts">
+    {posts.map((post) => (
+      <PostCard post={post} />
+    ))}
+  </section>
+</BaseLayout>
